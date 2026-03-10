@@ -1,0 +1,59 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">💰 每秒薪资</text>
+    <text class="subtitle">看看你每秒赚多少钱</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-row">
+      <text class="label">月薪 (元)</text>
+      <input 
+        class="salary-input" 
+        type="digit" 
+        placeholder="请输入月薪" 
+        value="{{monthlySalary}}"
+        bindinput="onSalaryInput"
+      />
+    </view>
+  </view>
+
+  <!-- 计算结果 -->
+  <view class="result-section" wx:if="{{salaryPerSecond > 0}}">
+    <view class="result-card">
+      <text class="result-label">每秒薪资</text>
+      <text class="result-value">¥{{salaryPerSecond}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="info-text">📊 按每月{{workDaysPerMonth}}天，每天{{workHoursPerDay}}小时计算</text>
+    </view>
+  </view>
+
+  <!-- 计时器 -->
+  <view class="timer-section" wx:if="{{salaryPerSecond > 0}}">
+    <view class="timer-display">
+      <text class="timer-label">已赚取</text>
+      <text class="timer-value">¥{{earnedAmount}}</text>
+    </view>
+    
+    <view class="btn-group">
+      <button 
+        class="btn btn-primary" 
+        bindtap="{{isRunning ? 'pauseTimer' : 'startTimer'}}"
+      >
+        {{isRunning ? '⏸ 暂停' : '▶ 开始'}}
+      </button>
+      <button class="btn btn-secondary" bindtap="resetTimer">
+        🔄 重置
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer">
+    <text class="footer-text">🐾 多仔1号 出品</text>
+  </view>
+</view>
